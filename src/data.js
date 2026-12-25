@@ -4,6 +4,9 @@
 
 import mapleHome from './assets/maple-home.png'
 import mapleEntries from './assets/maple-entries.png'
+import quotedeskBoard from './assets/quotedesk-board.webp'
+import quotedeskEnquiry from './assets/quotedesk-enquiry.webp'
+import quotedeskQuote from './assets/quotedesk-quote.webp'
 
 export const NAV = [
   { id: 'about', label: 'About' },
@@ -84,10 +87,47 @@ graph.add_edge("tools", "analyze")   # loop back with results`,
 
 // Personal projects. `shots` ([{ src, alt }]), `status`, `repo` and `live`
 // render only when set — add real screenshots or a verified status and they
-// replace the diagram / appear. Nothing is faked.
+// replace the diagram / appear. Nothing is faked. The first project leads the
+// section; `wide` ({ src, alt, w, h }) gives it a full-width screenshot.
+// `shotsStacked` puts the screenshots one above the other instead of side by side.
 export const PROJECTS = [
   {
     id: 'P-01',
+    title: 'QuoteDesk',
+    kicker: 'Main project · Enquiry to quotation',
+    problem:
+      'Small industrial suppliers get enquiries as messy WhatsApp messages in English, Hinglish or Gujarati. They look up rates by hand, type out a quotation, and often forget to follow up. QuoteDesk turns that message into a draft GST quotation from the supplier’s own price list, then reminds them to chase it.',
+    how: 'A React and TypeScript frontend over a FastAPI and PostgreSQL backend. Gemini reads the message and pulls out the items; a separate fuzzy-matching step checks each one against the catalog, so the model can suggest a product but never set a price. Uncertain matches are flagged for the owner to review, and unknown items or mismatched units get a rate of zero instead of a guess. If the AI is unavailable, rule-based extraction takes over and the screen says so. Totals are calculated on the server, every business sees only its own data, and quotes go out as a PDF through WhatsApp or email.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'SQLModel', 'PostgreSQL', 'Gemini', 'RapidFuzz', 'ReportLab'],
+    wide: {
+      src: quotedeskBoard,
+      w: 2296,
+      h: 1120,
+      alt: 'QuoteDesk follow-up board with New, Quoted, Follow-up due, Won and Lost columns. One overdue quotation shows a drafted reminder with WhatsApp, Done and Snooze buttons.',
+    },
+    shotsStacked: true,
+    shots: [
+      {
+        src: quotedeskEnquiry,
+        w: 760,
+        h: 700,
+        alt: 'Customer message in QuoteDesk asking for 10 boxes of welding electrode 6013, 5 welding helmets and 2 electrode holders, with a delivery address and contact details.',
+      },
+      {
+        src: quotedeskQuote,
+        w: 1392,
+        h: 1998,
+        alt: 'The resulting QuoteDesk quotation: three catalog products with quantities, units, rates and 18% GST, and a grand total of ₹18,809.20.',
+      },
+    ],
+    shotCaption: 'A customer enquiry turned into a priced GST quotation, matched against the seller’s catalog. Fictional demo data, local build in rule-based mode.',
+    status: 'Live, early version.',
+    repo: '',
+    live: 'https://quotedesk-chi.vercel.app',
+    liveLabel: 'Open QuoteDesk',
+  },
+  {
+    id: 'P-02',
     title: 'Maple',
     kicker: 'Sales and payments tracker',
     problem:
@@ -108,35 +148,6 @@ export const PROJECTS = [
     status: 'Single-owner MVP, no authentication.',
     repo: '',
     live: '',
-  },
-  {
-    id: 'P-02',
-    title: 'CafeSync',
-    kicker: 'Cafeteria seat booking',
-    problem:
-      'Shared cafeteria seating needs a booking flow for employees and a way for administrators to control capacity.',
-    how: 'Built with React, Node.js, Express and MongoDB. Intended scope: employee signup and login, seat selection and booking, capacity management for administrators, booking notifications, and feedback.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-    flowLabel: 'Intended employee flow',
-    flow: [
-      { label: 'Sign up or log in', note: 'Employee account' },
-      { label: 'Choose a seat', note: 'Within the current capacity' },
-      { label: 'Book it', note: 'Booking notification' },
-    ],
-    adminNote: 'Administrators set and manage seat capacity.',
-    shots: null,
-    status: '',
-    repo: '',
-    live: '',
-  },
-]
-
-// Earlier, lower-prominence work. Add `stack` and a fuller `text` once verified.
-export const EARLIER = [
-  {
-    title: 'Chat App',
-    text: 'An earlier chat application project from SGP.',
-    note: 'Details to be added.',
   },
 ]
 
