@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import Flow from './Flow.jsx'
-import { PROJECTS, EARLIER } from '../data.js'
+import { PROJECTS } from '../data.js'
 
 // Real screenshots win when provided; otherwise a plain, labelled flow
 // derived only from what the project is known to do.
@@ -76,20 +76,6 @@ export default function Projects() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="earlier">
-          <span className="eyebrow">Earlier work</span>
-          <ul>
-            {EARLIER.map((e) => (
-              <li key={e.title}>
-                <h3>{e.title}</h3>
-                <p>{e.text}</p>
-                {e.stack && <p className="pj-stack">{e.stack.join(' · ')}</p>}
-                {e.note && <p className="earlier-note">{e.note}</p>}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   )

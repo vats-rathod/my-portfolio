@@ -109,35 +109,6 @@ export const PROJECTS = [
     repo: '',
     live: '',
   },
-  {
-    id: 'P-02',
-    title: 'CafeSync',
-    kicker: 'Cafeteria seat booking',
-    problem:
-      'Shared cafeteria seating needs a booking flow for employees and a way for administrators to control capacity.',
-    how: 'Built with React, Node.js, Express and MongoDB. Intended scope: employee signup and login, seat selection and booking, capacity management for administrators, booking notifications, and feedback.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-    flowLabel: 'Intended employee flow',
-    flow: [
-      { label: 'Sign up or log in', note: 'Employee account' },
-      { label: 'Choose a seat', note: 'Within the current capacity' },
-      { label: 'Book it', note: 'Booking notification' },
-    ],
-    adminNote: 'Administrators set and manage seat capacity.',
-    shots: null,
-    status: '',
-    repo: '',
-    live: '',
-  },
-]
-
-// Earlier, lower-prominence work. Add `stack` and a fuller `text` once verified.
-export const EARLIER = [
-  {
-    title: 'Chat App',
-    text: 'An earlier chat application project from SGP.',
-    note: 'Details to be added.',
-  },
 ]
 
 // Leave a value empty to hide its button. Add verified URLs only.
