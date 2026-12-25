@@ -1,44 +1,34 @@
-import { ArrowUpRight } from 'lucide-react'
-import Reveal from './Reveal.jsx'
+import { useState } from 'react'
 import { CONTACT } from '../data.js'
 
+const OPENER = 'Hi Vatsal, I saw your site and '
+
 export default function Contact() {
-  const links = [
-    CONTACT.whatsapp && { href: CONTACT.whatsapp, label: 'Chat on WhatsApp', ext: true },
-    CONTACT.linkedin && { href: CONTACT.linkedin, label: 'LinkedIn', ext: true },
-    CONTACT.github && { href: CONTACT.github, label: 'GitHub', ext: true },
-    CONTACT.email && { href: `mailto:${CONTACT.email}`, label: 'Email' },
-  ].filter(Boolean)
+  const [msg, setMsg] = useState(OPENER)
+  const number = CONTACT.whatsapp.split('?')[0]
 
   return (
-    <section className="section contact" id="contact">
-      <div className="wrap">
-        <Reveal>
-          <span className="eyebrow">Contact</span>
-        </Reveal>
-        <Reveal as="h2" className="display" delay={80}>
-          Let’s build something <span className="serif-em">worth shipping.</span>
-        </Reveal>
-        <Reveal as="p" className="contact-lede" delay={140}>
-          Interested in AI agent infrastructure, tool orchestration, or backend architecture? I’m always glad to talk
-          shop.
-        </Reveal>
-
-        {links.length > 0 && (
-          <Reveal className="contact-links" delay={200}>
-            {links.map((l, i) => (
-              <a
-                key={l.label}
-                href={l.href}
-                className={`btn ${i === 0 ? 'btn-primary' : ''}`}
-                {...(l.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                {l.label}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            ))}
-          </Reveal>
-        )}
+    <section className="section contact on-yellow" id="contact">
+      <div className="wrap contact-grid">
+        <div>
+          <h2>Your message goes here.</h2>
+          <p className="prose">
+            Tell me about an agent backend, a messy process that needs a tool, or a role you’re hiring for. I’m in
+            Gandhinagar, Gujarat.
+          </p>
+          <p className="prose">
+            You can also find me on{' '}
+            <a className="link" href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          </p>
+        </div>
+        <div className="compose">
+          <label htmlFor="msg">Message</label>
+          <textarea id="msg" rows={5} maxLength={600} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <a className="btn" href={`${number}?text=${encodeURIComponent(msg.trim() || OPENER.trim())}`} target="_blank" rel="noopener noreferrer">
+            Open in WhatsApp
+          </a>
+          <p className="aside">WhatsApp opens with your message filled in. Nothing is sent until you press send there.</p>
+        </div>
       </div>
     </section>
   )
