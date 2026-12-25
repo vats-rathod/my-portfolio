@@ -4,7 +4,7 @@ import { NAV } from '../data.js'
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
-  const [scrolled, setScrolled] = useState(false)
+  const [tone, setTone] = useState('on-stage') // the bar wears the colour of the section under it
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
@@ -20,7 +20,13 @@ export default function Header() {
   }, [open])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      let next = 'on-stage'
+      NAV.forEach((n) => {
+        if (document.getElementById(n.id)?.getBoundingClientRect().top <= 34) next = n.tone
+      })
+      setTone(next)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -43,10 +49,9 @@ export default function Header() {
   }, [])
 
   return (
-    <header className={`nav-bar ${scrolled || open ? 'is-solid' : ''}`}>
-      <div className="nav-inner">
+    <header className={`nav-bar ${tone} ${open ? 'is-open' : ''}`}>
+      <div className="nav-inner wrap">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden="true" />
           Vatsal Rathod
         </a>
 
@@ -57,8 +62,7 @@ export default function Header() {
           aria-controls="primary-nav"
           onClick={() => setOpen((o) => !o)}
         >
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
-          <span className={`burger ${open ? 'open' : ''}`} aria-hidden="true" />
+          {open ? 'Close' : 'Menu'}
         </button>
 
         <nav id="primary-nav" className={`nav-links ${open ? 'open' : ''}`} aria-label="Primary navigation">

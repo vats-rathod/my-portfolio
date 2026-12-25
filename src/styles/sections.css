@@ -1,50 +1,8 @@
-/* ───────────────────────── Contact + footer ───────────────────────── */
-.contact {
-  position: relative;
-  border-top: 1px solid var(--line);
-  overflow: hidden;
-  isolation: isolate;
-}
-.contact::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(50% 60% at 50% 100%, rgba(143, 208, 218, 0.12), transparent 70%),
-    radial-gradient(40% 40% at 90% 0%, rgba(255, 255, 255, 0.05), transparent 70%);
-}
-.contact h2 {
-  margin-top: 24px;
-  font-size: clamp(48px, 10.5vw, 156px);
-  max-width: 11ch;
-}
-.contact h2 .serif-em {
-  color: var(--cyan);
-}
-.contact-lede {
-  margin-top: 32px;
-  max-width: 48ch;
-  font-size: clamp(16px, 1.5vw, 19px);
-  color: var(--text-soft);
-  line-height: 1.7;
-}
-.contact-links {
-  margin-top: 40px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.footer {
-  border-top: 1px solid var(--line);
-  padding-block: 28px;
-}
-.footer .wrap {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px 24px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--text-mute);
-}
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(36px, 7vw, 120px); align-items: end; }
+.contact h2 { margin-bottom: 0.32em; font-size: clamp(72px, 13vw, 220px); }
+.contact { --field: var(--white); }
+.compose .btn { margin-top: 14px; width: 100%; }
+.compose .aside { margin-top: 14px; }
+.footer { border-top: 2px solid var(--line); }
+.footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 26px; font-size: 16px; color: var(--soft); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
