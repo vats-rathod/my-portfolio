@@ -9,9 +9,9 @@ function Artifact({ p }) {
   if (p.shots?.length) {
     return (
       <figure className="pj-shots">
-        <div className="pj-shots-row">
+        <div className={`pj-shots-row ${p.shots.length === 1 || p.shotsStacked ? 'is-single' : ''}`}>
           {p.shots.map((s) => (
-            <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
+            <img key={s.src} src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
           ))}
         </div>
         {p.shotCaption && <figcaption>{p.shotCaption}</figcaption>}
@@ -40,9 +40,21 @@ export default function Projects() {
         <div className="pj-list">
           {PROJECTS.map((p) => (
             <Reveal as="article" className="pj" key={p.id}>
+              {p.wide && (
+                <div className="pj-lead">
+                  <span className="wk-label">{p.kicker}</span>
+                  <h3>{p.title}</h3>
+                  <img src={p.wide.src} alt={p.wide.alt} width={p.wide.w} height={p.wide.h} loading="lazy" />
+                </div>
+              )}
+
               <div className="pj-copy">
-                <span className="wk-label">{p.kicker}</span>
-                <h3>{p.title}</h3>
+                {!p.wide && (
+                  <>
+                    <span className="wk-label">{p.kicker}</span>
+                    <h3>{p.title}</h3>
+                  </>
+                )}
 
                 <div className="wk-block">
                   <span className="wk-label">The problem</span>
@@ -64,8 +76,8 @@ export default function Projects() {
                       </a>
                     )}
                     {p.live && (
-                      <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer">
-                        Live Demo <ArrowUpRight size={15} aria-hidden="true" />
+                      <a className="btn btn-primary" href={p.live} target="_blank" rel="noopener noreferrer">
+                        {p.liveLabel || 'Live Demo'} <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
                     )}
                   </div>
